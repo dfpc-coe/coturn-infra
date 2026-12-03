@@ -12,6 +12,10 @@
 
 ### Pending Release
 
+### v1.3.0 - 2026-12-03
+
+- :arrow_up: Update CoTURN server
+
 ### v1.2.0 - 2026-10-22
 
 - :rocket: Move Secrets from `Environment` section to `Secrets`
