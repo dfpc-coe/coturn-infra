@@ -12,6 +12,12 @@
 
 ### Pending Release
 
+### v1.4.0 - 2026-12-24
+
+- :bug: Refuse to relay to private, loopback, link-local and other special addresses
+- :bug: Disable TCP relay allocations, WebRTC media only needs UDP relay
+- :tada: Add `AllowedPeerIPs` parameter to exempt specific private addresses
+
 ### v1.3.0 - 2026-12-03
 
 - :arrow_up: Update CoTURN server

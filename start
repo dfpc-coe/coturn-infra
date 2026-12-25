@@ -33,6 +33,16 @@ else
     echo "Using EXTERNAL_IP for relay candidates: ${EXTERNAL_IP}"
 fi
 
+# Comma separated addresses or ranges exempt from the denied-peer-ip list
+for peer in $(printf '%s' "${ALLOWED_PEER_IPS:-}" | tr ',' ' '); do
+    if ! printf '%s' "$peer" | grep -Eq '^[0-9A-Fa-f:.]+(-[0-9A-Fa-f:.]+)?$'; then
+        echo "ERROR: invalid ALLOWED_PEER_IPS entry: $peer" >&2
+        exit 1
+    fi
+    echo "allowed-peer-ip=$peer" >> /etc/coturn/turnserver.conf
+    echo "Allowing relay to peer: $peer"
+done
+
 # Configure log level based on LOG_LEVEL environment variable
 # Coturn uses flags: verbose (debug), no flag (info), -v (warning), -q (error)
 LOG_LEVEL="${LOG_LEVEL:-info}"

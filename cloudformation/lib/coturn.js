@@ -210,6 +210,7 @@ export default {
                     Environment: [
                         { Name: 'StackName', Value: cf.stackName },
                         { Name: 'LOG_LEVEL', Value: cf.ref('LogLevel') },
+                        { Name: 'ALLOWED_PEER_IPS', Value: cf.ref('AllowedPeerIPs') },
                         { Name: 'Environment', Value: cf.ref('Environment') },
                         { Name: 'TURN_REALM', Value: cf.join(['turn.', cf.importValue(cf.join(['tak-vpc-', cf.ref('Environment'), '-hosted-zone-name']))]) },
                         { Name: 'EXTERNAL_IP', Value: cf.getAtt('ELBEIPSubnetA', 'PublicIp') },

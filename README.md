@@ -75,6 +75,8 @@ npx deploy info --help
 
 The COTURN server is configured via environment variables and AWS Secrets Manager. The secret `tak-cloudtak-${Environment}/coturn/secret` should contain the TURN secret used for authentication.
 
+The relay only carries UDP and refuses to relay to private, loopback, link-local and other special addresses. If the media server can only be reached at a private address, list it in the `AllowedPeerIPs` stack parameter (`ALLOWED_PEER_IPS` in the container) as comma separated addresses or `start-end` ranges.
+
 ## TURN/STUN Server Configuration
 
 For WebRTC clients to use the COTURN server, configure the ICE servers:

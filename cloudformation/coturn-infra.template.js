@@ -21,6 +21,11 @@ export default cf.merge(
                 Type: 'String',
                 Default: 'info',
                 AllowedValues: ['debug', 'info', 'warning', 'error']
+            },
+            AllowedPeerIPs: {
+                Description: 'Comma separated private addresses or ranges (start-end) the relay may reach - all private addresses are refused by default',
+                Type: 'String',
+                Default: ''
             }
         }
     }
