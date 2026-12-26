@@ -14,7 +14,7 @@
 
 ### v1.4.0 - 2026-12-24
 
-- :bug: Refuse to relay to private, loopback, link-local and other special addresses
+- :bug: Refuse to relay to private, loopback, link-local and other special addresses - Credit @beartester34 - BTY-2026-12-23-TURN-Relay-Private-Network-Access
 - :bug: Disable TCP relay allocations, WebRTC media only needs UDP relay
 - :tada: Add `AllowedPeerIPs` parameter to exempt specific private addresses
 
